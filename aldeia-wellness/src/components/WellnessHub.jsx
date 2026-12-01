@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 // ── Mailchimp config ──────────────────────────────────────────────────────────
 // Paste your Mailchimp audience "Embedded form" action URL here.
 // In Mailchimp: Audience → Signup forms → Embedded forms → copy the <form action="..."> URL.
-const MAILCHIMP_URL = ''
+const MAILCHIMP_URL = 'https://aldeiawellness.us12.list-manage.com/subscribe/post?u=f272ec3fe7bc2cb3083554189&id=d1f9e5eb61&f_id=005604e1f0'
 
 // ── Design tokens ─────────────────────────────────────────────────────────────
 
