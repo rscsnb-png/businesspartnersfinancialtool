@@ -1,6 +1,11 @@
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 
+// ── Mailchimp config ──────────────────────────────────────────────────────────
+// Paste your Mailchimp audience "Embedded form" action URL here.
+// In Mailchimp: Audience → Signup forms → Embedded forms → copy the <form action="..."> URL.
+const MAILCHIMP_URL = ''
+
 // ── Design tokens ─────────────────────────────────────────────────────────────
 
 const LINEN      = '#F9F6F1'
@@ -653,11 +658,27 @@ function InterestSection({ submitted, setSubmitted }) {
 
   const handleSubmit = (e) => {
     e.preventDefault()
+
+    if (MAILCHIMP_URL) {
+      const mcUrl = MAILCHIMP_URL.replace('/post?', '/post-json?')
+      const params = new URLSearchParams({
+        EMAIL: form.email,
+        FNAME: form.name.split(' ')[0],
+        LNAME: form.name.split(' ').slice(1).join(' '),
+        c: '__mc__',
+      })
+      window.__mc__ = () => {}
+      const s = document.createElement('script')
+      s.src = `${mcUrl}&${params.toString()}`
+      document.head.appendChild(s)
+      setTimeout(() => { if (document.head.contains(s)) document.head.removeChild(s) }, 4000)
+    }
+
     const subject = encodeURIComponent('Wellness House — Enquiry')
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || 'Not provided'}\n\nMessage: ${form.message || 'None'}`
     )
-    window.location.href = `mailto:info@aldeiawellness.com?subject=${subject}&body=${body}`
+    window.open(`mailto:info@aldeiawellness.com?subject=${subject}&body=${body}`)
     setSubmitted(true)
   }
 
